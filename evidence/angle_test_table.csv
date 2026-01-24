@@ -1,0 +1,8 @@
+angle_deg,trial_1,trial_2,trial_3,trial_4,trial_5,trial_6,trial_7,trial_8,trial_9,trial_10
+23,fail,fail,fail,pass,pass,fail,pass,pass,pass,pass
+25,fail,pass,pass,pass,pass,pass,pass,pass,pass,pass
+28,pass,pass,pass,pass,fail,pass,pass,fail,fail,pass
+30,fail,pass,pass,pass,pass,pass,pass,pass,pass,pass
+32,fail,fail,pass,pass,pass,pass,pass,pass,pass,pass
+34,fail,pass,pass,pass,pass,pass,fail,pass,fail,fail
+36,fail,fail,fail,fail,fail,pass,fail,fail,fail,fail
