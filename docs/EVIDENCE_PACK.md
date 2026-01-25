@@ -1,7 +1,7 @@
 # Evidence Pack — 4-bit Binary Marble Calculator (Laser-cut 2D)
 
 ## 0) One-line summary
-A mechanical binary calculator concept built from marble-based logic gates (XOR/AND/OR + custom Y-split “duplicator”), iterated via laser-cut 2D designs, with documented experiments, failures, and reproducible decisions.
+A mechanical binary calculator concept built from marble-based logic gates (XOR/AND/OR + a custom **Y-gate fan-out via staged release**), iterated using laser-cut 2D designs, with documented experiments, failures, and reproducible decisions.
 
 ---
 
@@ -9,15 +9,15 @@ A mechanical binary calculator concept built from marble-based logic gates (XOR/
 
 ### Material
 - MDF board
-- Thickness: 0.115 inch (~2.921 mm)
-- Board size: 23.5 × 11.5 inch (~596.9 × 292.1 mm)
+- Thickness: **0.115 inch (~2.921 mm)**
+- Board size: **23.5 × 11.5 inch (~596.9 × 292.1 mm)**
 
 ### Marbles
-- Diameter: 15.6 mm (fixed for all tests)
-- Bit encoding: marble present = 1, marble absent = 0
+- Diameter: **15.6 mm** (fixed for all tests)
+- Bit encoding: marble present = **1**, marble absent = **0**
 
 ### Fasteners / mounting
-- Nails: head Φ2.2 mm, head height 1.33 mm, length 25.43 mm
+- Nails: head **Φ2.2 mm**, head height **1.33 mm**, length **25.43 mm**
 - Recommended fixing:
   - apply adhesive on the back side (rigidity), then nail to secure
   - use a wooden jig (あて木) for alignment / positioning
@@ -32,14 +32,14 @@ A mechanical binary calculator concept built from marble-based logic gates (XOR/
 - Studied logic gate theory (papers/resources) → decided to model from scratch.
 - Switched from 3D printing to laser-cut 2D to reduce iteration cost.
 - Designed and built XOR/AND/OR gates one by one.
-- Discovered need to split one input into two → designed a Y gate (duplicator/splitter).
-- Angle testing: observed stability window → chose 30° for reproducibility.
+- Discovered need for fan-out (one signal → two downstream paths) → designed a **Y-gate**.
+- Angle testing: observed stability window → chose **30°** for reproducibility.
 - Designed starter/switch + assembly plan.
 - Printed 1-bit parts.
-- Integration revealed Y-splitting instability → iterated design for durability.
+- Integration revealed Y-gate branch instability → created a CAD revision targeting durability.
 - Decided to open-source → uploaded to GitHub.
 - End-of-term time constraint → prioritized final presentation.
-- Next (optional): refine geometry justification, camera/drag UI → decimal demo, organize docs, iterate integration.
+- Next (optional): validate revised Y-gate physically, refine geometry justification, camera/drag UI → decimal demo, iterate integration.
 
 ---
 
@@ -60,7 +60,7 @@ A mechanical binary calculator concept built from marble-based logic gates (XOR/
 
 ### 3.3 Why 30° slope (angle testing)
 - Key idea: there exists a slope window where gravity is enough to overcome friction/switching resistance, but not so steep that the mechanism becomes unstable.
-- Note: 25° and 30° both reached 9/10 in my trials, but 30° was chosen because it is easier to set up and reproduce consistently in a typical classroom fixture.
+- Note: **25° and 30° both reached 9/10** in my trials, but **30° was chosen** because it is easier to set up and reproduce consistently in a typical classroom fixture.
 
 ### 3.4 Why open source (MIT)
 - Full 4-bit integration not completed this semester; integration can reveal new errors.
@@ -70,7 +70,7 @@ A mechanical binary calculator concept built from marble-based logic gates (XOR/
 
 ---
 
-## 4) Logic specification (truth tables)
+## 4) Logic specification (truth tables + functional definitions)
 Bits are encoded as marble presence (1) / absence (0).
 
 ### AND (A ∧ B), OR (A ∨ B), XOR (A ⊕ B)
@@ -81,12 +81,19 @@ Bits are encoded as marble presence (1) / absence (0).
 | 1 | 0 |  0  | 1  |  1  |
 | 1 | 1 |  1  | 1  |  0  |
 
-### Y gate (duplicator / splitter)
-Not a boolean gate: it replicates one input into two paths.
-| A (in) | Out1 | Out2 |
-|--------|------|------|
-|   0    |  0   |  0   |
-|   1    |  1   |  1   |
+### Y-gate (fan-out via staged release) — **project-specific definition**
+**Important:** The Y-gate does **not** “create” a second marble. It uses **staging**.
+
+**Mechanism (staging):**
+- One marble is **preloaded/stored** behind a stop-bar (held by friction because the bar is constrained by walls).
+- When an **input marble** passes through, its momentum triggers the stop-bar and **releases the stored marble**.
+- After triggering, there are **two marbles** moving into the split region (input + released stored marble).
+
+**Functional requirement (PASS target):**
+- Input = 0 → no marbles released and no outputs.
+- Input = 1 (with one stored marble staged) → **two marbles exit**, and **they separate into different branches (one per output path)**.
+
+> Verification status: the revised “after” geometry is currently a CAD update and **has not been physically laser-cut/tested yet**.
 
 ---
 
@@ -94,24 +101,25 @@ Not a boolean gate: it replicates one input into two paths.
 1. First prototype: weak mounting + unstable output.
 2. Revised design: improved stability by nailing / more rigid fixation.
 3. Printed other gates; calibrated slope angle.
-4. Printed 1-bit; discovered Y gate instability in integration.
+4. Printed 1-bit; discovered Y-gate instability during integration.
 5. Revised non-Y parts and reprinted; stable behavior achieved excluding Y integration.
+6. Created Y-gate CAD revision to reduce branch “follower effect” (not yet physically validated).
 
 ---
 
 ## 6) Angle test results (10 trials each)
 
 ### Test protocol (reproducibility)
-- Marble diameter fixed: 15.6 mm.
-- 10 trials per angle.
+- Marble diameter fixed: **15.6 mm**
+- **10 trials per angle**
 - Reset procedure (every trial):
   1) clear marbles inside the gate
   2) return stop-bar to the same reference position
   3) start from the same input position
 - Pass/Fail criteria:
-  - Gate produces the expected behavior according to the INPUT/OUTPUT truth table:
+  - Gate produces expected behavior according to the INPUT/OUTPUT truth table:
     - AND/OR/XOR: matches truth table output
-    - Y gate: splits/duplicates reliably to both outputs when input=1
+    - Y-gate: (when tested) staged release triggers and **two marbles separate into different branches**
 
 Raw table: see `evidence/angle_test_table.csv`
 
@@ -131,19 +139,35 @@ Fail:
 - 34°: 6/10 (60%)
 - 36°: 1/10 (10%)
 
-Observed stable window: ~25°–32° (edges 23°/34° less reliable)
+Observed stable window: **~25°–32°** (edges 23°/34° less reliable)
 
 ---
 
 ## 7) Failure analysis (current)
-### Main issue (integration)
-- Y gate splitting can be stable alone but unreliable in system integration.
 
-### Root cause (observed)
-- Even a slight tilt or alignment error can make the marble “follow” one path and fail to split consistently.
+### Main issue (integration)
+- The Y-gate staging + release works conceptually, but at the split region, **the two marbles often fail to separate reliably** when integrated into the 1-bit assembly.
+
+### Primary failure mode (observed)
+- **Follower effect:** after release, the second marble frequently follows the first marble into the **same branch**, especially with slight tilt or alignment error at the split.
 
 ### Design response (before/after)
-- Change: made the two output paths more independent, and constrained the stop-bar by clamping it between walls so it settles predictably and reduces sensitivity to tilt/misalignment.
+Evidence file: `evidence/y_gate_before_after.png`
+
+- Root cause hypothesis:
+  - tiny asymmetries bias the first marble into one branch, and the second marble follows the lower-resistance path.
+- CAD change (revision; not yet validated physically):
+  - made the two output paths **more independent** using a separator wall/geometry
+  - constrained the stop-bar by **clamping it between walls** so it settles predictably and reduces sensitivity to tilt/misalignment
+
+**Claim status (to avoid overstating):**
+- Observed failure mode: **confirmed (physical build)**
+- “After” fix effectiveness: **unverified until laser-cut + tests**
+
+### Planned validation (next step)
+- Laser-cut the revised Y-gate.
+- Test at **30°** with the same reset protocol.
+- Measure PASS rate specifically for “two marbles → two different branches”.
 
 ---
 
@@ -153,10 +177,12 @@ Sites found but not directly reusable for independent modular gate CAD (for my s
 - https://binarymarbles.weebly.com/how-it-works.html
 - https://blog.lapinozz.com/learning/2016/11/19/calculator-with-caordboard-and-marbles.html
 
+Evidence screenshot: `evidence/search_log.png`
+
 ---
 
 ## 9) Related research / references (optional, supports “research → design”)
-(Used for context and design inspiration; not all are directly reusable CAD.)
+Used for context and design inspiration; **verify any quantitative claims directly from the primary PDFs before citing numbers**.
 - https://www.science.org/doi/10.1126/sciadv.adl3014
 - (To be expanded via Deep Research: see prompt in `docs/RESEARCH_PROMPT.md`)
 
