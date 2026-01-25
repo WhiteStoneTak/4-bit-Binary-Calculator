@@ -1,19 +1,21 @@
 # 4-bit Binary Marble Calculator (Laser-cut 2D)
 
-A work-in-progress mechanical binary calculator built from **marble-based logic gates** (XOR / AND / OR + a custom **Y-split “duplicator”**) using **laser-cut 2D designs**.
+A work-in-progress **mechanical** binary calculator built from **marble-based logic gates** (XOR / AND / OR + a custom **Y-split gate**) using **laser-cut 2D designs**.
 
 **Bit encoding:** marble present = 1, marble absent = 0  
 **Goal:** build a reproducible 1-bit module → scale to a full 4-bit calculator  
 **Theme:** research → design → failure → iteration → open source
 
-**Evidence Pack (show your work):** `docs/EVIDENCE_PACK.md`  
+- **Technical Manual (build + test):** `docs/TECHNICAL_MANUAL.md`  
+- **Evidence Pack (show your work):** `docs/EVIDENCE_PACK.md`  
 Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 
 ---
 
 ## What’s in this repo
 - `calculator.dwg` — primary 2D CAD design file (laser-cut layout)
-- `docs/EVIDENCE_PACK.md` — methods, truth tables, experiments, decisions
+- `docs/TECHNICAL_MANUAL.md` — build workflow + test protocol (mechanical)
+- `docs/EVIDENCE_PACK.md` — methods, truth tables, experiments, decisions (grading-ready)
 - `evidence/` — evidence artifacts
   - `search_log.png`
   - `angle_test_table.csv`
@@ -27,7 +29,7 @@ Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 ✅ Individual gates working (XOR / AND / OR)  
 ✅ Angle stability tested; chosen build angle: **30°**  
 ✅ 1-bit parts printed  
-⚠️ Integration issue: **Y gate splitting is stable alone but unstable when integrated**  
+⚠️ Integration issue: **Y-gate splitting is stable alone but can be unstable when integrated**  
 ✅ Iteration: improved Y-gate durability by separating paths + constraining stop-bar between walls  
 🧩 Next: stabilize 1-bit integration → replicate module for 4 bits
 
@@ -37,7 +39,7 @@ Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 
 ### Material
 - **MDF board**
-- Thickness: **0.115 inch (~2.921 mm)**
+- Thickness: **0.115 inch (~2.92 mm)**
 - Board size: **23.5 × 11.5 inch (~596.9 × 292.1 mm)**
 
 ### Marbles
@@ -67,7 +69,8 @@ Truth tables used for Pass/Fail evaluation in testing (marble present=1 / absent
 | 1 | 0 |  0  | 1  |  1  |
 | 1 | 1 |  1  | 1  |  0  |
 
-Y gate (duplicator): input bit replicated to two outputs (not a boolean gate).
+**Y-gate (splitter):** a mechanical splitter used for routing/branching during integration.  
+(See `docs/TECHNICAL_MANUAL.md` for the exact functional definition + Pass/Fail criteria.)
 
 ---
 
@@ -78,7 +81,7 @@ Y gate (duplicator): input bit replicated to two outputs (not a boolean gate).
 Reset procedure (every trial):
 1) clear marbles inside the gate  
 2) return stop-bar to the same reference position  
-3) start from the same input position
+3) start from the same input position  
 
 Summary (passes / 10):
 - 23°: 6/10 (60%)
@@ -112,7 +115,7 @@ Examples of marble logic gates exist, but they did not provide reusable independ
 ---
 
 ## Known issues
-- **Y gate splitting** may be stable alone but becomes unreliable in integration due to tilt/misalignment sensitivity.
+- **Y-gate splitting** may be stable alone but becomes unreliable in integration due to tilt/misalignment sensitivity.
 - Assembly misalignment and structural fragility can cause unexpected failures.
 
 ---
