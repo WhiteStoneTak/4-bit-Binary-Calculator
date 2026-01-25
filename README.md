@@ -32,7 +32,7 @@ Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 ✅ Angle stability tested; chosen build angle: **30°**  
 ✅ 1-bit parts printed  
 ⚠️ Integration issue: **Y-gate splitting is stable alone but can be unstable when integrated**  
-✅ Iteration: improved Y-gate durability by separating paths + constraining stop-bar between walls  
+🛠️ CAD revision: added a separator wall + constrained stop-bar to reduce “follower effect” (**not yet physically validated**)  
 🧩 Next: stabilize 1-bit integration → replicate module for 4 bits
 
 ---
@@ -71,8 +71,13 @@ Truth tables used for Pass/Fail evaluation in testing (marble present=1 / absent
 | 1 | 0 |  0  | 1  |  1  |
 | 1 | 1 |  1  | 1  |  0  |
 
-**Y-gate (splitter):** a mechanical splitter used for routing/branching during integration.  
-(See `docs/TECHNICAL_MANUAL.md` for the exact functional definition + Pass/Fail criteria.)
+**Y-gate (splitter / fan-out):** uses *staging* (it does not “create” a second marble).
+- A marble is **preloaded/stored** behind a stop-bar.
+- An incoming **trigger marble** releases the stored marble → **two marbles** enter the split region.
+- **PASS** = they separate into **different branches** (one per output), with truth-table-correct behavior.
+
+Full functional definition + Pass/Fail + reset protocol: `docs/TECHNICAL_MANUAL.md`  
+Evidence (before/after): `evidence/y_gate_before_after.png`
 
 ---
 
