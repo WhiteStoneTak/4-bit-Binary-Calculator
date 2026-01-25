@@ -8,6 +8,7 @@ A work-in-progress **mechanical** binary calculator built from **marble-based lo
 
 - **Technical Manual (build + test):** `docs/TECHNICAL_MANUAL.md`  
 - **Evidence Pack (show your work):** `docs/EVIDENCE_PACK.md`  
+- **Related Research (annotated reading list):** `docs/RELATED_RESEARCH.md`  
 Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 
 ---
@@ -16,6 +17,7 @@ Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 - `calculator.dwg` — primary 2D CAD design file (laser-cut layout)
 - `docs/TECHNICAL_MANUAL.md` — build workflow + test protocol (mechanical)
 - `docs/EVIDENCE_PACK.md` — methods, truth tables, experiments, decisions (grading-ready)
+- `docs/RELATED_RESEARCH.md` — annotated reading list (fluidic logic → mechanical logic → reliability)
 - `evidence/` — evidence artifacts
   - `search_log.png`
   - `angle_test_table.csv`
@@ -111,6 +113,9 @@ Examples of marble logic gates exist, but they did not provide reusable independ
 - https://www.nathanielbrookes.com/articles/marble-logic-gate/
 - https://binarymarbles.weebly.com/how-it-works.html
 - https://blog.lapinozz.com/learning/2016/11/19/calculator-with-caordboard-and-marbles.html
+
+For a broader annotated list of sources (including fluidic logic + reliability references), see:
+- `docs/RELATED_RESEARCH.md`
 
 ---
 
