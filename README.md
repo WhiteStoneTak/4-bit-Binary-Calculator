@@ -8,7 +8,9 @@ A work-in-progress **mechanical** binary calculator built from **marble-based lo
 
 - **Technical Manual (build + test):** `docs/TECHNICAL_MANUAL.md`  
 - **Evidence Pack (show your work):** `docs/EVIDENCE_PACK.md`  
-- **Related Research (annotated reading list):** `docs/RELATED_RESEARCH.md`  
+- **Related Research (annotated reading list):** `docs/RELATED_RESEARCH.md`
+- **HTML Demo (binary ↔ decimal UI):** `demo/index.html`
+
 Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 
 ---
@@ -18,12 +20,13 @@ Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 - `docs/TECHNICAL_MANUAL.md` — build workflow + test protocol (mechanical)
 - `docs/EVIDENCE_PACK.md` — methods, truth tables, experiments, decisions (grading-ready)
 - `docs/RELATED_RESEARCH.md` — annotated reading list (fluidic logic → mechanical logic → reliability)
+- `demo/` — HTML demo (drag & drop inputs, read-only output) 
 - `evidence/` — evidence artifacts
   - `search_log.png`
   - `angle_test_table.csv`
   - `y_gate_before_after.png`
 - `LICENSE` — MIT License
-- `media/` — (optional) demo clips for presentation backup
+- `media/` — backup screen recording
 
 ---
 
@@ -77,6 +80,7 @@ Truth tables used for Pass/Fail evaluation in testing (marble present=1 / absent
 - **PASS** = they separate into **different branches** (one per output), with truth-table-correct behavior.
 
 Full functional definition + Pass/Fail + reset protocol: `docs/TECHNICAL_MANUAL.md`  
+(See Section “Test Protocol” + “Y-gate” inside the manual.) 
 Evidence (before/after): `evidence/y_gate_before_after.png`
 
 ---
