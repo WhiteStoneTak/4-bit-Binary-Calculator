@@ -24,7 +24,11 @@ Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 - `docs/TECHNICAL_MANUAL.md` — build workflow + test protocol (mechanical)
 - `docs/EVIDENCE_PACK.md` — methods, truth tables, experiments, decisions (grading-ready)
 - `docs/RELATED_RESEARCH.md` — annotated reading list (fluidic logic → mechanical logic → reliability)
-- `demo/` — HTML demo (drag & drop inputs, read-only output) 
+- `demo/` — HTML demo (`demo/index.html`) (drag & drop inputs, read-only output)
+- `slides/` — presentation exports (PDF)
+  - `01_4-Bit Binary Calculator.pdf`
+  - `02_4-Bit Calculator Progress.pdf`
+  - `03_4-Bit Binary Calculator Final.pdf`
 - `evidence/` — evidence artifacts
   - `search_log.png`
   - `angle_test_table.csv`
