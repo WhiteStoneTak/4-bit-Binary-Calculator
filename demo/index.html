@@ -5,17 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marble Adder 4-bit</title>
     <style>
-        /* 
-         * DESIGN SYSTEM: Keynote / TED Style
-         * Minimalist, Typography-driven, Spacious, Clean
-         */
         :root {
             /* Palette */
             --bg-page: #F5F5F7;
             --bg-card: #FFFFFF;
             --text-primary: #1D1D1F;
             --text-secondary: #86868B;
-            --accent-color: #0071E3; /* Apple Blue */
+            --accent-color: #0071E3; 
             --accent-hover: #0077ED;
             --border-color: #E5E5EA;
             --border-active: #0071E3;
@@ -105,7 +101,6 @@
             flex-direction: column;
             gap: 32px;
             overflow-y: auto;
-            /* Hide scrollbar visually but allow scroll */
             scrollbar-width: none; 
         }
         .main-area::-webkit-scrollbar { display: none; }
@@ -224,7 +219,6 @@
             color: white;
         }
 
-        /* Hidden but functional manual input for typing fallback logic */
         .input-manual-wrapper {
             position: relative;
             margin-left: 12px;
@@ -371,7 +365,7 @@
         /* --- Output Specifics --- */
         .output-card {
             border-color: var(--border-color);
-            background: #FAFAFA; /* Slightly distinct bg for output */
+            background: #FAFAFA; 
         }
         .output-equation {
             font-size: 32px;
@@ -402,11 +396,11 @@
         }
         .output-card .marble {
             cursor: default;
-            background: linear-gradient(135deg, #2c3e50, #4b6cb7); /* Distinct output color (Dark Blue/Grey) */
+            background: linear-gradient(135deg, #2c3e50, #4b6cb7); 
             box-shadow: none;
         }
         .output-card .slot.has-marble:hover {
-            border-color: var(--border-color); /* No danger hover */
+            border-color: var(--border-color); 
         }
         .output-card .slot.has-marble:hover::after {
             display: none;
@@ -621,8 +615,6 @@
             state[inputKey] = clamped;
             render();
         } else {
-            // Force render even if value "seems" same, to sync UI if input was invalid
-            // (e.g. user typed 99, state stays 15, input needs to go back to 15)
             render(); 
         }
     }
@@ -714,8 +706,6 @@
     }
 
     function adjustDigit(type, place, delta) {
-        // Logic: Calculate current total, add delta*place, then let updateState clamp it.
-        // This handles "Tens Up from 9 -> 19 -> 15" naturally via updateState.
         const current = state[type];
         const next = current + (delta * place);
         updateState(type, next);
@@ -728,9 +718,6 @@
     // --- Drag and Drop Logic ---
 
     function dragStart(e, source, index, inputType) {
-        // source: 'tray' | 'slot'
-        // index: bit index (if slot)
-        // inputType: 'A' | 'B' (if slot)
         const payload = { source, index, inputType };
         e.dataTransfer.setData('application/json', JSON.stringify(payload));
         e.dataTransfer.effectAllowed = 'copyMove';
@@ -763,20 +750,11 @@
         
         try {
             const data = JSON.parse(raw);
-            
-            // Logic:
-            // 1. If source is Tray -> Set Bit
-            // 2. If source is Slot -> Move Bit (Set Target, Clear Source)
-            // 3. If Target has marble -> Do nothing (or swap? Spec says "Do nothing")
-
             const targetMask = 1 << targetIndex;
             
             // If target already has marble, abort (stability)
             if ((state[targetType] & targetMask) !== 0) return;
 
-            // Calculate new target state
-            // If source is slot, we need to handle clearing source.
-            
             if (data.source === 'slot') {
                 const srcType = data.inputType;
                 const srcIdx = data.index;
@@ -789,7 +767,6 @@
                     val |= targetMask; // Set target
                     updateState(targetType, val);
                 } else {
-                    // Moving between A and B
                     // Clear source
                     updateState(srcType, state[srcType] & ~srcMask);
                     // Set target
@@ -812,7 +789,6 @@
 
         try {
             const data = JSON.parse(raw);
-            // If dropped from slot to tray -> Delete marble (Set bit to 0)
             if (data.source === 'slot') {
                 const srcType = data.inputType;
                 const srcIdx = data.index;
