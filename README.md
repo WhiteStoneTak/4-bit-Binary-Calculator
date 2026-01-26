@@ -15,6 +15,10 @@ Repo: https://github.com/WhiteStoneTak/4-bit-Binary-Calculator
 
 ---
 
+## Demo (HTML)
+- **Run locally:** open `demo/index.html` in a browser (no install).
+- **Backup recording:** `media/demo_15s.mov`
+
 ## What’s in this repo
 - `calculator.dwg` — primary 2D CAD design file (laser-cut layout)
 - `docs/TECHNICAL_MANUAL.md` — build workflow + test protocol (mechanical)
